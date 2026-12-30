@@ -1,0 +1,282 @@
+/* Design system matching the creative-dev reference 1:1 */
+
+:root {
+  --night: #09090b;
+  --night-2: #111114;
+  --boot-bg: #070708;
+  --studio: #e9e9eb;
+  --ink: #0d0d0f;
+  --accent: #6d5efc;
+  --muted: #8b8b95;
+  --muted-light: #4a4a52;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-dark: rgba(0, 0, 0, 0.08);
+  --green: #3ddc84;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--night);
+  color: #ffffff;
+  font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.booting {
+  overflow: hidden;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wrap {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.dark-section {
+  position: relative;
+  padding: 132px 0;
+  background: var(--night);
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.section-label::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  display: inline-block;
+}
+
+.section-heading {
+  margin-top: 18px;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 750;
+  color: #ffffff;
+}
+
+.section-heading em {
+  font-style: normal;
+  background: linear-gradient(90deg, #ffffff 0%, #8d8d98 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cursor-tracking glass card surface */
+.glass-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  overflow: hidden;
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, -500px) var(--my, -500px),
+    rgba(255, 255, 255, 0.095),
+    transparent 45%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Hero Studio Backdrop */
+.hero-backdrop {
+  background: radial-gradient(70% 80% at 50% 42%, #fbfbfc 0%, #ececef 48%, #d6d6da 100%);
+}
+
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(200, 200, 206, 0.55));
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+}
+
+.hero-gradient-text {
+  background: linear-gradient(180deg, #0e0e10 0%, #3a3a42 55%, #8f8f99 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-name-underline {
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Roadmap animated beam */
+.roadmap-track {
+  position: relative;
+}
+
+.roadmap-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25) 8%,
+    rgba(255, 255, 255, 0.25) 92%,
+    transparent
+  );
+}
+
+.roadmap-track::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -20%;
+  width: 18%;
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, transparent, var(--accent), #ffffff);
+  filter: blur(1px);
+  animation: beamTravel 5s linear infinite;
+}
+
+@keyframes beamTravel {
+  to {
+    left: 110%;
+  }
+}
+
+@keyframes bootSlot {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--green);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 4px var(--green);
+  }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green);
+  display: inline-block;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Hide scrollbars on horizontal project carousel */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ghost contact typography */
+.ghost-word {
+  font-size: clamp(110px, 22vw, 340px);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Footer giant gradient name */
+.footer-giant {
+  font-size: clamp(46px, 11.4vw, 178px);
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 0%, #4a4a52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .roadmap-track::after,
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .dark-section {
+    padding: 96px 0;
+  }
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .roadmap-track::before,
+  .roadmap-track::after {
+    display: none;
+  }
+}
