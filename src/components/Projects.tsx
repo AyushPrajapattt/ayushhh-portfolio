@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import Image from "next/image";
 import { featuredProjects } from "@/data/projects";
 import { SpotlightCard } from "./SpotlightCard";
 
@@ -42,7 +43,7 @@ export function Projects() {
     <section id="work" className="dark-section overflow-hidden">
       <div className="wrap flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="section-label mono">// PORTFOLIO WORK</p>
+          <p className="section-label mono">{"// PORTFOLIO WORK"}</p>
           <h2 className="section-heading">
             Featured Engineering <em>Projects</em>
           </h2>
@@ -112,7 +113,7 @@ export function Projects() {
                     {project.status === "PRIVATE" && (
                       <span className="mono inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[10px] font-semibold text-zinc-300">
                         <Lock className="h-2.5 w-2.5" />
-                        UPCOMING
+                        PRIVATE
                       </span>
                     )}
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.07] px-3 py-1 text-[11.5px] font-medium text-zinc-200">
@@ -126,13 +127,14 @@ export function Projects() {
                 </div>
 
                 {/* Bespoke dark glass thumbnail */}
-                <div className="my-5 overflow-hidden rounded-[16px] border border-white/[0.09] bg-[#0c0c0f]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative my-5 h-[188px] overflow-hidden rounded-[16px] border border-white/[0.09] bg-[#0c0c0f]">
+                  <Image
                     src={project.thumbnail}
                     alt={`${project.title} preview`}
-                    className="h-[188px] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                    fill
+                    className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                     draggable={false}
+                    sizes="(max-width: 768px) 84vw, 440px"
                   />
                 </div>
 
@@ -172,7 +174,8 @@ export function Projects() {
                     </a>
                   ) : (
                     <span className="mono inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-[#6d6d75]">
-                      PRIVATE REPO
+                      {project.status === "PRIVATE" && <Lock className="h-2.5 w-2.5" />}
+                      {project.status === "PRIVATE" ? "PRIVATE PROJECT" : "PROJECT DETAILS"}
                     </span>
                   )}
 

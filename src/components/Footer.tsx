@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { site } from "@/data/projects";
+import { navLinks, site } from "@/data/projects";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           <div>
             <p className="mono text-[11px] font-medium tracking-[0.18em] text-[#8b8b95]">
-              // SYSTEM ARCHITECTURE
+              {"// SYSTEM ARCHITECTURE"}
             </p>
             <p className="mt-2.5 text-[15px] font-medium text-[#d4d4d8]">
               {site.role}
@@ -18,7 +18,7 @@ export function Footer() {
 
           <div>
             <p className="mono text-[11px] font-medium tracking-[0.18em] text-[#8b8b95]">
-              // STATUS
+              {"// STATUS"}
             </p>
             <p className="mt-2.5 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#d4d4d8]">
               <span className="status-dot" />
@@ -28,7 +28,7 @@ export function Footer() {
 
           <div>
             <p className="mono text-[11px] font-medium tracking-[0.18em] text-[#8b8b95]">
-              // NAVIGATION
+              {"// NAVIGATION"}
             </p>
             <a
               href="#work"
@@ -41,11 +41,26 @@ export function Footer() {
 
           <div>
             <p className="mono text-[11px] font-medium tracking-[0.18em] text-[#8b8b95]">
-              // REGION
+              {"// REGION"}
             </p>
             <p className="mt-2.5 text-[15px] font-medium text-[#d4d4d8]">
               {site.regionLabel}
             </p>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-5 border-t border-white/[0.09] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="text-[13px] text-[#a1a1aa] transition-colors hover:text-white">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex gap-5">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-[13px] text-[#a1a1aa] transition-colors hover:text-white">GitHub</a>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-[13px] text-[#a1a1aa] transition-colors hover:text-white">LinkedIn</a>
+            <a href={`mailto:${site.email}`} className="text-[13px] text-[#a1a1aa] transition-colors hover:text-white">Email</a>
           </div>
         </div>
 

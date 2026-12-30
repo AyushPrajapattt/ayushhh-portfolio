@@ -89,7 +89,7 @@ export function About() {
   return (
     <section id="about" ref={sectionRef} className="dark-section">
       <div className="wrap">
-        <p className="section-label mono">// ABOUT ME</p>
+        <p className="section-label mono">{"// ABOUT ME"}</p>
         <h2 className="section-heading">
           The person behind <em>the commits</em>
         </h2>

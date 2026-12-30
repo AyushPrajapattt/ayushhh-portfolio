@@ -1,6 +1,8 @@
 /* Design system matching the creative-dev reference 1:1 */
 
 :root {
+  --font-geist: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --night: #09090b;
   --night-2: #111114;
   --boot-bg: #070708;
@@ -148,6 +150,23 @@ body.booting {
 .hero-name-underline {
   padding-bottom: 4px;
   border-bottom: 2px solid var(--ink);
+}
+
+.hero-portrait {
+  height: min(58svh, 580px);
+  width: min(58svh, 580px);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-portrait {
+    height: min(46svh, 58vw);
+    width: min(46svh, 58vw);
+    bottom: 16svh;
+  }
+
+  .hero-right-copy {
+    top: 24%;
+  }
 }
 
 /* Roadmap animated beam */

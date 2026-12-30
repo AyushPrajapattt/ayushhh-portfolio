@@ -16,7 +16,7 @@ export function Skills() {
   return (
     <section id="skills" className="dark-section pt-8">
       <div className="wrap">
-        <p className="section-label mono">// TECHNICAL ARSENAL</p>
+        <p className="section-label mono">{"// TECHNICAL ARSENAL"}</p>
         <h2 className="section-heading">
           Skills &amp; <em>Technologies</em>
         </h2>

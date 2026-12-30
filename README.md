@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ayush Prajapat — Portfolio
 
-## Getting Started
+Personal portfolio for Ayush Prajapat, a Computer Science and Engineering student specialising in Artificial Intelligence (B.Tech, 2027). Built with Next.js 15, React 19, TypeScript, Tailwind CSS 4, Framer Motion, GSAP, and Lucide.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Use `npm run lint`, `npx tsc --noEmit`, and `npm run build` for code and production checks.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content and assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/projects.ts` is the source of truth for profile details, navigation, copy, projects, skills, and contact links.
+- `src/components/` contains the page sections and reusable spotlight card.
+- `src/app/api/contact/route.ts` validates contact form submissions and delivers mail through Resend when configured.
+- `public/images/avatar.jpg` is the existing profile photograph.
+- `public/projects/` contains the project thumbnails, including the Sarto demo artwork.
 
-## Learn More
+## Contact form
 
-To learn more about Next.js, take a look at the following resources:
+The form validates name, email, and message on the server. For direct email delivery, copy `.env.example` to `.env.local`, add a Resend API key, and set the sender to an address verified with Resend:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```dotenv
+RESEND_API_KEY=your_resend_api_key
+CONTACT_TO_EMAIL=ayushprajapatujjain@gmail.com
+CONTACT_FROM_EMAIL=Portfolio <verified-sender@example.com>
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Keep `.env.local` out of Git. Without `RESEND_API_KEY`, the endpoint returns an honest mailto handoff with the form content prefilled in the visitor's email app.
 
-## Deploy on Vercel
+## Deploy to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Import `AyushPrajapattt/ayushhh-portfolio` from GitHub in Vercel and keep the framework preset on Next.js.
+2. Add the Resend environment variables above in the Vercel project settings if direct delivery is wanted. The mailto fallback works without them.
+3. Deploy. Vercel will run the standard Next.js production build; subsequent pushes to the connected production branch trigger deployments.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No GitSkins runtime or external template service is required by this project.
+
+## Project link notes
+
+Public repository and demo links are included only where the destination was available and verified. Engineering Memory has no public code link. The DocuMind repository could not be found at the configured path, and the Hackfront repository is empty; those cards therefore do not link to code.

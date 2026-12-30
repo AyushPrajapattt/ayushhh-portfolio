@@ -65,7 +65,6 @@ export function Contact() {
     { label: "GITHUB", value: site.githubHandle, href: site.github },
     { label: "LINKEDIN", value: site.linkedinHandle, href: site.linkedin },
     { label: "EMAIL", value: site.email, href: `mailto:${site.email}` },
-    { label: "PORTFOLIO", value: "ayushprajapattt.github.io/Portfolio", href: site.portfolio },
   ];
 
   const isDisabled = !consent || status === "submitting";
@@ -81,7 +80,7 @@ export function Contact() {
       </p>
 
       <div className="wrap relative z-10">
-        <p className="section-label mono">// GET IN TOUCH</p>
+        <p className="section-label mono">{"// GET IN TOUCH"}</p>
         <h2 className="section-heading">
           Let&apos;s build something <em>remarkable</em>
         </h2>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { heroPhases, site } from "@/data/projects";
 
 export function Hero() {
@@ -66,11 +67,8 @@ export function Hero() {
 
           {/* Centerpiece Circular Portrait */}
           <div
-            className="pointer-events-none absolute left-1/2 z-[2] -translate-x-1/2 overflow-hidden rounded-full md:bottom-[11svh]"
+            className="hero-portrait pointer-events-none absolute left-1/2 z-[2] bottom-[calc(76svh_-_min(58svh,_88vw))] overflow-hidden rounded-full md:bottom-[11svh]"
             style={{
-              bottom: "15svh",
-              height: "min(58svh, 580px)",
-              width: "min(58svh, 580px)",
               maxWidth: "88vw",
               maxHeight: "88vw",
               transformOrigin: "50% 100%",
@@ -78,11 +76,14 @@ export function Hero() {
               boxShadow: "0 50px 90px -40px rgba(0, 0, 0, 0.48)",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={site.avatar}
               alt={`${site.name} portrait`}
               className="h-full w-full object-cover object-top"
+              width={580}
+              height={580}
+              priority
+              sizes="(max-width: 768px) 88vw, 58svh"
             />
           </div>
 
@@ -114,7 +115,7 @@ export function Hero() {
           </div>
 
           {/* Right Column Editorial Copy (Desktop) */}
-          <div className="absolute right-0 top-[42%] z-[3] hidden w-[min(290px,26%)] md:block">
+          <div className="hero-right-copy absolute right-0 top-[42%] z-[3] hidden w-[min(290px,26%)] md:block">
             <AnimatePresence mode="wait">
               <motion.div
                 key={phaseIdx}

@@ -15,7 +15,6 @@ export const site = {
   email: "ayushprajapatujjain@gmail.com",
   github: "https://github.com/AyushPrajapattt",
   githubHandle: "github.com/AyushPrajapattt",
-  portfolio: "https://ayushprajapattt.github.io/Portfolio/",
   linkedin: "https://linkedin.com/in/ayush-prajapat-a5530527a",
   linkedinHandle: "linkedin.com/in/ayush-prajapat-a5530527a",
   avatar: "/images/avatar.jpg",
@@ -61,7 +60,7 @@ export const heroPhases: HeroPhase[] = [
     line2: "Builder",
     eyebrow: "// SHIPPING IN PUBLIC",
     description:
-      "20 public repositories on GitHub — from collaborative real-time apps to practical automation systems.",
+      "AI applications, collaborative coding tools, and practical automation projects built for the web.",
   },
 ];
 
@@ -75,9 +74,9 @@ export interface StatItem {
 }
 
 export const stats: StatItem[] = [
-  { value: 20, label: "PUBLIC REPOSITORIES" },
-  { value: 18, label: "ORIGINAL PROJECTS" },
-  { value: 7, label: "FEATURED SYSTEMS" },
+  { value: 8, label: "PORTFOLIO PROJECTS" },
+  { value: 5, label: "EXPERTISE AREAS" },
+  { value: 4, label: "SKILL CATEGORIES" },
   { value: 2027, label: "B.TECH CSE (AI)" },
 ];
 
@@ -166,8 +165,8 @@ export const featuredProjects: ProjectItem[] = [
     primaryLang: "TypeScript",
     accent: "#3178c6",
     description:
-      "Real-time collaborative coding and technical interview platform with a Monaco editor, multi-file sync, browser code execution, video meetings, chat, and AI-assisted moderation.",
-    tech: ["React.js", "TypeScript", "Node.js", "Socket.io", "WebRTC", "Docker"],
+      "Real-time collaborative coding and technical interview platform with synchronized editing, code execution, meetings, chat, authentication, and AI-assisted moderation.",
+    tech: ["React.js", "Node.js", "Socket.IO", "Stream", "MongoDB", "Clerk"],
     thumbnail: "/projects/codesuu.png",
     githubUrl: "https://github.com/AyushPrajapattt/codesuu",
     liveUrl: "https://codesuu.tech/",
@@ -182,10 +181,9 @@ export const featuredProjects: ProjectItem[] = [
     primaryLang: "Python",
     accent: "#10b981",
     description:
-      "Practical exploration of RAG architecture for document Q&A, covering semantic chunking, FAISS vector retrieval, prompt engineering, and Gemini API synthesis.",
+      "Document question-answering project exploring retrieval-augmented generation with Python, LangChain, Gemini, FAISS, and FastAPI.",
     tech: ["Python", "LangChain", "Gemini API", "FAISS", "FastAPI"],
     thumbnail: "/projects/documind.png",
-    githubUrl: "https://github.com/AyushPrajapattt/documind",
   },
   {
     id: "resolvedesk-ai",
@@ -238,11 +236,22 @@ export const featuredProjects: ProjectItem[] = [
     primaryLang: "Workspace",
     accent: "#f59e0b",
     description:
-      "AI-powered collaborative developer workspace initiative for Hackfront India, focused on real-time team engineering and AI-assisted building.",
-    tech: ["AI Workspace", "Real-Time Collab", "Developer Tools"],
+      "Collaborative workspace project for Hackfront India.",
+    tech: [],
     thumbnail: "/projects/hackfront-collab-workspace.png",
-    githubUrl: "https://github.com/AyushPrajapattt/hackfront-collab-workspace",
     status: "WIP",
+  },
+  {
+    id: "sarto-franchise-demo",
+    index: "// PROJECT 08",
+    monogram: "SA",
+    title: "Sarto Franchise Website Demo",
+    slug: "sarto-franchise-demo",
+    primaryLang: "Web",
+    accent: "#d6aa6b",
+    description: "Franchise website demo.",
+    tech: [],
+    thumbnail: "/projects/sarto-franchise-demo.svg",
   },
 ];
 

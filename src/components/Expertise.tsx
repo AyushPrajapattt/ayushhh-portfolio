@@ -8,7 +8,7 @@ export function Expertise() {
   return (
     <section id="expertise" className="dark-section pt-16">
       <div className="wrap">
-        <p className="section-label mono">// EXPERTISE</p>
+        <p className="section-label mono">{"// EXPERTISE"}</p>
         <h2 className="section-heading">
           What I do <em>best</em>
         </h2>

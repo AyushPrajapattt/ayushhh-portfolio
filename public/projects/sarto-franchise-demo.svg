@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Sarto franchise website demo artwork</title>
+  <desc id="desc">Editorial warm-toned title card for the Sarto franchise website demo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#32291f"/>
+      <stop offset="1" stop-color="#171512"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="26%" r="70%">
+      <stop offset="0" stop-color="#c89a5e" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#c89a5e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <rect width="1200" height="520" fill="url(#glow)"/>
+  <path d="M818 520 1027 70l208 450Z" fill="#d4b58a" fill-opacity=".1"/>
+  <path d="M963 520 1100 205l147 315Z" fill="#d4b58a" fill-opacity=".13"/>
+  <text x="72" y="96" fill="#d9c2a0" font-family="Arial,sans-serif" font-size="17" letter-spacing="6">FRANCHISE WEBSITE DEMO</text>
+  <text x="68" y="322" fill="#f1e7d7" font-family="Georgia,serif" font-size="182" letter-spacing="-8">SARTO</text>
+  <path d="M76 366h254" stroke="#d6aa6b" stroke-width="2"/>
+  <text x="76" y="412" fill="#b9aa97" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">A WEB CONCEPT</text>
+</svg>

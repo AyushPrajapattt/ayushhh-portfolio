@@ -7,7 +7,7 @@ export function Roadmap() {
   return (
     <section id="roadmap" className="dark-section pt-12">
       <div className="wrap">
-        <p className="section-label mono">// ENGINEERING ROADMAP</p>
+        <p className="section-label mono">{"// ENGINEERING ROADMAP"}</p>
         <h2 className="section-heading">
           Core Execution <em>Roadmap</em>
         </h2>
